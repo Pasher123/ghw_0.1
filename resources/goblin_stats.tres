@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CharacterStats" format=3 uid="uid://dns1qxbx7ktq2"]
+
+[ext_resource type="Script" uid="uid://cot5m3x4gj51v" path="res://resources/character_stats.gd" id="1_8d3af"]
+
+[resource]
+script = ExtResource("1_8d3af")
+max_hp = 35.0
+walk_speed = 55.0
+run_speed = 105.0
+metadata/_custom_type_script = "uid://cot5m3x4gj51v"
