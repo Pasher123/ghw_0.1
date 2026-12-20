@@ -1490,7 +1490,6 @@ position = Vector2(0, 9)
 shape = SubResource("CapsuleShape2D_x7p2l")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=944466539]
-zoom = Vector2(1.5, 1.5)
 process_callback = 0
 position_smoothing_enabled = true
 
