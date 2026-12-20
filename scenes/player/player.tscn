@@ -1453,3 +1453,31 @@ process_callback = 0
 position_smoothing_enabled = true
 
 [node name="UI_bar" parent="." unique_id=57343570 instance=ExtResource("7_0owmy")]
+
+[node name="RhythmBar" type="Control" parent="." unique_id=1417944242]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -20.0
+offset_top = -35.0
+offset_right = 20.0
+offset_bottom = -31.0
+
+[node name="ColorRect" type="ColorRect" parent="RhythmBar" unique_id=929458523]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 4.0
+color = Color(0.95, 0.8, 0.1, 0.9)
+
+[node name="SweetSpot" type="ColorRect" parent="RhythmBar" unique_id=1094476206]
+layout_mode = 0
+offset_left = 24.0
+offset_right = 34.0
+offset_bottom = 4.0
+color = Color(0.2, 0.9, 0.2, 1)
+
+[node name="Cursor" type="ColorRect" parent="RhythmBar" unique_id=1504148149]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 2.0
+offset_bottom = 5.0
