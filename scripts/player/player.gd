@@ -23,6 +23,9 @@ const JUMP_BUFFER_TIME: float = 0.10
 # --- Переменные состояния ---
 var is_dashing: bool = false
 var can_dash: bool = true
+var has_air_dash: bool = false # Учитель переключит на true после обучения
+var air_dash_used: bool = false # Чтобы в воздухе можно было сделать только 1 рывок до приземления
+
 var is_running: bool = false
 var dash_direction: float = 1.0
 var direction: float = 0.0
@@ -43,6 +46,7 @@ func _physics_process(delta: float) -> void:
 func _update_timers(delta: float) -> void:
 	if is_on_floor():
 		coyote_timer = COYOTE_TIME
+		air_dash_used = false # Коснулись земли — снова можно делать рывок в воздухе
 	else:
 		coyote_timer -= delta
 		
@@ -84,7 +88,12 @@ func _handle_input() -> void:
 
 	# Запуск рывка (на Alt)
 	if Input.is_action_just_pressed("dash") and can_dash:
-		_start_dash()
+		if is_on_floor():
+			_start_dash()
+		elif has_air_dash and not air_dash_used:
+			air_dash_used = true
+			_start_dash()
+
 
 func _start_dash() -> void:
 	is_dashing = true
