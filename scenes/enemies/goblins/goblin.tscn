@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dkyl0ihmxoctq"]
 
-[ext_resource type="Texture2D" uid="uid://dbkh5ashstsjy" path="res://assets/sprites/GandalfHardcore Characters/GandalfHardcore Enemies/GandalfHardcore Goblin sheet/Goblin enemy bright green sheet.png" id="1_iehof"]
+[ext_resource type="Texture2D" uid="uid://dbkh5ashstsjy" path="res://assets/GandalfHardcore Assets/GandalfHardcore Characters/GandalfHardcore Enemies/GandalfHardcore Goblin sheet/Goblin enemy bright green sheet.png" id="1_iehof"]
 [ext_resource type="Script" uid="uid://b4uwnq6c1bjgc" path="res://scripts/enemies/goblins/goblin.gd" id="1_pbt4i"]
 [ext_resource type="Resource" uid="uid://dns1qxbx7ktq2" path="res://resources/goblin_stats.tres" id="2_d48pa"]
 [ext_resource type="Script" uid="uid://drhfp51k5wwyt" path="res://scripts/components/hitbox_component.gd" id="2_s0mbq"]
@@ -458,7 +458,8 @@ height = 48.0
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s0mbq"]
 height = 240.0
 
-[node name="Goblin" type="CharacterBody2D" unique_id=656859420]
+[node name="Goblin" type="CharacterBody2D" unique_id=656859420 groups=["enemies"]]
+collision_layer = 32
 script = ExtResource("1_pbt4i")
 stats = ExtResource("2_d48pa")
 
@@ -468,6 +469,8 @@ stats = ExtResource("2_d48pa")
 sprite_frames = SubResource("SpriteFrames_8frw6")
 animation = &"death"
 autoplay = "calm_idle"
+frame = 10
+frame_progress = 1.0
 
 [node name="AttackHitbox" type="Area2D" parent="Visuals" unique_id=1096712507]
 collision_layer = 8

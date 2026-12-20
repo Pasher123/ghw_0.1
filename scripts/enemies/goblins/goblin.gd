@@ -17,6 +17,7 @@ var facing_direction: float = 1.0
 var is_hurt: bool = false
 
 func _ready() -> void:
+	visuals.z_index = randi_range(-2, 2)
 	attack_shape.disabled = true
 	health_component.setup(stats)
 	
@@ -25,8 +26,25 @@ func _ready() -> void:
 	detection_zone.area_entered.connect(_on_player_detected)
 	detection_zone.area_exited.connect(_on_player_lost)
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	_apply_separation(delta)
 	move_and_slide()
+
+func _apply_separation(delta: float) -> void:
+	if not is_on_floor():
+		return
+	var separation_radius: float = 16.0 # Минимальная дистанция между центрами гоблинов
+	var push_strength: float = 180.0
+	
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		if enemy == self or not is_instance_valid(enemy):
+			continue
+		var diff_x: float = global_position.x - enemy.global_position.x
+		var dist_y: float = abs(global_position.y - enemy.global_position.y)
+		
+		if abs(diff_x) < separation_radius and dist_y < 20.0:
+			var push_dir: float = sign(diff_x) if diff_x != 0 else (-1.0 if get_instance_id() % 2 == 0 else 1.0)
+			velocity.x += push_dir * push_strength * delta
 
 func apply_gravity(delta: float) -> void:
 	if not is_on_floor():
@@ -40,6 +58,9 @@ func update_facing(dir: float) -> void:
 
 
 func play_animation(anim_name: String, restart: bool = false) -> void:
+	# Жёсткий замок: мёртвый гоблин не может проигрывать никакую анимацию, кроме death
+	if health_component.is_dead and anim_name != "death":
+		return
 	for child in visuals.get_children():
 		if child is AnimatedSprite2D and child.sprite_frames.has_animation(anim_name):
 			if restart: child.stop()
@@ -54,33 +75,47 @@ func _on_player_lost(area: Area2D) -> void:
 		target = null
 
 func _on_damaged(_amount: float, knockback: Vector2) -> void:
+	if health_component.is_dead:
+		return
 	is_hurt = true
 	velocity = knockback
-	# Белая вспышка при попадании мечом
 	visuals.modulate = Color(2.5, 2.5, 2.5)
 	await get_tree().create_timer(0.12).timeout
-	visuals.modulate = Color.WHITE
-	is_hurt = false
+	if not health_component.is_dead:
+		visuals.modulate = Color.WHITE
+		is_hurt = false
 
 func _on_died() -> void:
-	# Используем set_deferred для обоих шейпов, чтобы убрать красную ошибку
-	attack_shape.set_deferred("disabled", true)
-	$HurtboxComponent/CollisionShape2D.set_deferred("disabled", true)
+	# 1. Мгновенно убираем все состояния из памяти, чтобы ни один скрипт больше не сработал
+	$StateMachine.queue_free()
 	
-	# Выключаем коллизию тела гоблина, чтобы игрок мог пройти сквозь труп
+	# 2. Отключаем все зоны и коллизии
+	$HurtboxComponent.set_deferred("monitoring", false)
+	$HurtboxComponent.set_deferred("monitorable", false)
+	attack_shape.set_deferred("disabled", true)
 	$CollisionShape2D.set_deferred("disabled", true)
 	
-	play_animation("death")
 	set_physics_process(false)
-	$StateMachine.process_mode = Node.PROCESS_MODE_DISABLED
+	velocity = Vector2.ZERO
+	visuals.modulate = Color.WHITE
+	
+	# 3. Запускаем смерть (замок в play_animation не даст её перебить)
+	play_animation("death", true)
 	
 	if target and "current_xp" in target:
 		target.current_xp += xp_reward
 		
-	# Ждём, пока анимация death реально доиграет до конца
-	var body_sprite := visuals.get_node_or_null("Body") as AnimatedSprite2D
-	if body_sprite and body_sprite.sprite_frames.has_animation("death"):
-		await body_sprite.animation_finished
+	# 4. Находим первый AnimatedSprite2D внутри Visuals (независимо от его имени)
+	var sprite: AnimatedSprite2D = null
+	for child in visuals.get_children():
+		if child is AnimatedSprite2D:
+			sprite = child
+			break
+			
+	if sprite and sprite.sprite_frames.has_animation("death"):
+		await sprite.animation_finished
+	else:
+		await get_tree().create_timer(0.6).timeout
 		
-	await get_tree().create_timer(0.4).timeout
+	await get_tree().create_timer(0.3).timeout
 	queue_free()

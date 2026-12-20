@@ -14,8 +14,9 @@ func _ready() -> void:
 	area_entered.connect(_on_area_entered)
 
 func _on_area_entered(area: Area2D) -> void:
-	if is_invincible or not health_component:
+	if is_invincible or not health_component or health_component.is_dead:
 		return
+
 		
 	# Проверяем, что в нас вошёл именно HitboxComponent
 	if area is HitboxComponent:
