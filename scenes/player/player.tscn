@@ -67,10 +67,6 @@ region = Rect2(240, 0, 80, 64)
 atlas = ExtResource("1_8afob")
 region = Rect2(320, 0, 80, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_je7p5"]
-atlas = ExtResource("1_8afob")
-region = Rect2(160, 0, 80, 64)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_fm80t"]
 atlas = ExtResource("1_8afob")
 region = Rect2(0, 192, 80, 64)
@@ -182,9 +178,6 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_je7p5")
-}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_fm80t")
 }, {
@@ -1109,27 +1102,27 @@ script = ExtResource("1_dovo2")
 
 [node name="Body" type="AnimatedSprite2D" parent="Visuals" unique_id=1850273214]
 sprite_frames = SubResource("SpriteFrames_cnsyf")
-animation = &"idle"
+animation = &"jump"
 autoplay = "idle"
 
 [node name="Shirt" type="AnimatedSprite2D" parent="Visuals" unique_id=1116430577]
 sprite_frames = SubResource("SpriteFrames_uygh0")
-animation = &"idle"
+animation = &"jump"
 autoplay = "idle"
 
 [node name="Pants" type="AnimatedSprite2D" parent="Visuals" unique_id=540726961]
 sprite_frames = SubResource("SpriteFrames_4b1ex")
-animation = &"idle"
+animation = &"jump"
 autoplay = "idle"
 
 [node name="Shoes" type="AnimatedSprite2D" parent="Visuals" unique_id=1489389492]
 sprite_frames = SubResource("SpriteFrames_kfile")
-animation = &"attack"
+animation = &"idle"
 autoplay = "idle"
 
 [node name="Hand" type="AnimatedSprite2D" parent="Visuals" unique_id=1015736966]
 sprite_frames = SubResource("SpriteFrames_63x2c")
-animation = &"idle"
+animation = &"jump"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=656881356]
