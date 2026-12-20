@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://cbjwo7npbn1kj"]
+
+[ext_resource type="Script" uid="uid://bhpj5yoefykd" path="res://resources/weapon_data.gd" id="1_7a1bt"]
+[ext_resource type="SpriteFrames" uid="uid://c3tjy5dd3xq6j" path="res://sprite_frames/player/original_sword.tres" id="2_ofr4x"]
+
+[resource]
+script = ExtResource("1_7a1bt")
+sprite_frames = ExtResource("2_ofr4x")
+metadata/_custom_type_script = "uid://bhpj5yoefykd"
