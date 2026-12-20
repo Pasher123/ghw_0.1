@@ -4,10 +4,17 @@ extends CharacterBody2D
 @onready var sword_hitbox: Area2D = $Visuals/SwordHitbox
 @onready var sword_shape: CollisionShape2D = $Visuals/SwordHitbox/CollisionShape2D
 
-# Ссылки на полоски интерфейса (если UI_bar внутри CanvasLayer, добавь CanvasLayer/ в путь)
+# Ссылки на полоски интерфейса 
 @onready var hp_bar: TextureProgressBar = $UI_bar/HPBar
 @onready var stamina_bar: TextureProgressBar = $UI_bar/StaminaBar
 @onready var xp_bar: TextureProgressBar = $UI_bar/XPBar
+
+# Ссылки на ритм-бар 
+@onready var rhythm_bar: Control = $RhythmBar
+@onready var rhythm_sweet_spot: ColorRect = $RhythmBar/SweetSpot
+@onready var rhythm_cursor: ColorRect = $RhythmBar/Cursor
+
+
 
 enum State { IDLE, WALK, RUN, JUMP, FALL, DASH, ATTACK }
 var state: State = State.IDLE
@@ -34,12 +41,14 @@ var current_xp: float = 0.0
 var stamina_regen_timer: float = 0.0
 var is_exhausted: bool = false
 
-# --- Настройки атаки и ритм-тайминга ---
+# --- Настройки атаки и шкалы ритм-тайминга ---
 var is_attacking: bool = false
-var can_combo: bool = false # Окно ритм-удара
-var is_combo_hit: bool = false # Текущий удар попал в ритм
-var combo_failed: bool = false # Игрок закликал слишком рано
-var attack_id: int = 0 # Защита от наложения таймеров при комбо
+var is_combo_hit: bool = false
+var combo_failed: bool = false
+var attack_id: int = 0
+var rhythm_progress: float = 0.0 # Прогресс бегунка от 0.0 до 1.0
+var current_attack_duration: float = 0.4
+
 
 # --- Таймеры платформинга ---
 var coyote_timer: float = 0.0
@@ -82,6 +91,8 @@ func _physics_process(delta: float) -> void:
 		_apply_gravity(delta)
 		if is_on_floor():
 			velocity.x = move_toward(velocity.x, 0, walk_speed * 2.0 * delta)
+		_update_rhythm_bar(delta)
+
 	else:
 		_apply_gravity(delta)
 		_handle_input()
@@ -128,6 +139,15 @@ func _apply_gravity(delta: float) -> void:
 		var gravity_mult := 1.3 if velocity.y > 0 else 1.0
 		velocity += get_gravity() * gravity_mult * delta
 
+func _update_rhythm_bar(delta: float) -> void:
+	if not rhythm_bar.visible:
+		return
+	# Двигаем бегунок от 0.0 до 1.0 за время текущей атаки
+	rhythm_progress += delta / current_attack_duration
+	var max_x: float = rhythm_bar.size.x - rhythm_cursor.size.x
+	rhythm_cursor.position.x = clamp(rhythm_progress * max_x, 0.0, max_x)
+
+
 func _handle_input() -> void:
 	direction = Input.get_axis("move_left", "move_right")
 	is_running = Input.is_action_pressed("run") and direction != 0
@@ -165,12 +185,19 @@ func _handle_input() -> void:
 # Обработка ритм-комбо при нажатии ЛКМ во время текущего удара
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("attack") and is_attacking:
-		if can_combo and not combo_failed:
-			can_combo = false
+		if not combo_failed and _is_cursor_in_green_zone():
+			# Попал в зелёную зону! Запускаем комбо-удар
 			_start_attack(true)
 		else:
+			# Промахнулся (нажал в жёлтой зоне) — полоска тускнеет, комбо заблокировано
 			combo_failed = true
-			visuals.modulate = Color(0.8, 0.8, 0.8)
+			rhythm_bar.modulate = Color(0.4, 0.4, 0.4, 0.7)
+
+func _is_cursor_in_green_zone() -> bool:
+	var cursor_center: float = rhythm_cursor.position.x + (rhythm_cursor.size.x * 0.5)
+	var green_start: float = rhythm_sweet_spot.position.x
+	var green_end: float = rhythm_sweet_spot.position.x + rhythm_sweet_spot.size.x
+	return cursor_center >= green_start and cursor_center <= green_end
 
 func _try_attack() -> void:
 	if not is_attacking and _spend_stamina(attack_stamina_cost):
@@ -182,24 +209,29 @@ func _start_attack(is_rhythm_hit: bool) -> void:
 			return
 			
 	attack_id += 1
-	var current_id := attack_id
+	var current_id: int = attack_id
 	
 	is_attacking = true
 	is_combo_hit = is_rhythm_hit
-	can_combo = false
 	combo_failed = false
 	state = State.ATTACK
 	
-	# Считаем реальную длительность анимации attack по количеству кадров и FPS
-	var anim_duration := 0.4
+	# Считаем длительность анимации
+	current_attack_duration = 0.4
 	for child in visuals.get_children():
 		if child is AnimatedSprite2D and child.sprite_frames.has_animation("attack"):
-			var frames_count = child.sprite_frames.get_frame_count("attack")
-			var fps = child.sprite_frames.get_animation_speed("attack")
+			var frames_count: int = child.sprite_frames.get_frame_count("attack")
+			var fps: float = child.sprite_frames.get_animation_speed("attack")
 			if fps > 0:
-				anim_duration = frames_count / fps
+				current_attack_duration = frames_count / fps
 			child.stop()
 			child.play("attack")
+	
+	# Запускаем и сбрасываем полоску ритма в начало
+	rhythm_progress = 0.0
+	rhythm_cursor.position.x = 0.0
+	rhythm_bar.modulate = Color.WHITE
+	rhythm_bar.visible = true
 	
 	if is_rhythm_hit:
 		visuals.modulate = Color(1.3, 1.15, 0.7)
@@ -207,28 +239,22 @@ func _start_attack(is_rhythm_hit: bool) -> void:
 	else:
 		visuals.modulate = Color.WHITE
 		
-	# 1. Замах (первые 2 кадра) -> включаем хитбокс на 3-м кадре
-	await get_tree().create_timer(anim_duration * 0.33).timeout
+	# Тайминги хитбокса меча
+	await get_tree().create_timer(current_attack_duration * 0.33).timeout
 	if attack_id != current_id: return
 	sword_shape.disabled = false
 	
-	# 2. Удар (3-й и 4-й кадры) -> выключаем хитбокс
-	await get_tree().create_timer(anim_duration * 0.33).timeout
+	await get_tree().create_timer(current_attack_duration * 0.33).timeout
 	if attack_id != current_id: return
 	sword_shape.disabled = true
-	
-	# 3. Последние 2 кадра (5-й и 6-й) -> открываем окно для ритм-удара
-	if not combo_failed:
-		can_combo = true
-		visuals.modulate = Color(1.2, 1.2, 0.85)
 
 # Срабатывает ровно в тот момент, когда последний кадр анимации attack закончился
 func _on_animation_finished() -> void:
 	if state == State.ATTACK:
 		is_attacking = false
-		can_combo = false
 		sword_shape.disabled = true
 		visuals.modulate = Color.WHITE
+		rhythm_bar.visible = false
 
 func _on_sword_hit(body: Node2D) -> void:
 	if body == self:
