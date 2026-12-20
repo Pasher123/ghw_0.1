@@ -74,6 +74,8 @@ func update_facing(dir: float) -> void:
 		visuals.scale.x = -1.0 if dir > 0 else 1.0
 
 func play_animation(anim_name: String, restart: bool = false) -> void:
+	if health_component.is_dead and anim_name != "death":
+		return
 	for child in visuals.get_children():
 		if child is AnimatedSprite2D and child.sprite_frames.has_animation(anim_name):
 			if restart: child.stop()
@@ -121,5 +123,18 @@ func _on_damaged(_amount: float, knockback: Vector2) -> void:
 	visuals.modulate = Color.WHITE
 
 func _on_died() -> void:
-	play_animation("death")
+	$StateMachine.queue_free()
+	# Выключаем машину состояний, чтобы кнопки больше не меняли анимацию
+	#$StateMachine.process_mode = Node.PROCESS_MODE_DISABLED
 	set_physics_process(false)
+	velocity = Vector2.ZERO
+	
+	play_animation("death", true)
+	
+	# Ждём конца анимации смерти и закрываем игру (для текущего этапа прототипа)
+	var body_sprite := visuals.get_node_or_null("Body") as AnimatedSprite2D
+	if body_sprite and body_sprite.sprite_frames.has_animation("death"):
+		await body_sprite.animation_finished
+		
+	await get_tree().create_timer(0.5).timeout
+	get_tree().quit()

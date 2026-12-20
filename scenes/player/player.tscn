@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://8jyd5avhrwfm"]
 
-[ext_resource type="Texture2D" uid="uid://j3nx6342diql" path="res://assets/sprites/GandalfHardcore Characters/GandalfHardcore Main Characters/GandalfHardcore Male Character/Male Character skin colors/Male Skin1.png" id="1_8afob"]
+[ext_resource type="Texture2D" uid="uid://j3nx6342diql" path="res://assets/GandalfHardcore Assets/GandalfHardcore Characters/GandalfHardcore Main Characters/GandalfHardcore Male Character/Male Character skin colors/Male Skin1.png" id="1_8afob"]
 [ext_resource type="Script" uid="uid://v1yby2rw6dhc" path="res://scripts/player/player.gd" id="1_dovo2"]
 [ext_resource type="Resource" uid="uid://5ykplwwpuwm8" path="res://resources/player_stats.tres" id="2_uf5tr"]
-[ext_resource type="Texture2D" uid="uid://cpcmp4womxkw1" path="res://assets/sprites/GandalfHardcore Characters/GandalfHardcore Main Characters/GandalfHardcore Male Character/GandalfHardcore Male Clothing/Shirt.png" id="3_75vfm"]
+[ext_resource type="Texture2D" uid="uid://cpcmp4womxkw1" path="res://assets/GandalfHardcore Assets/GandalfHardcore Characters/GandalfHardcore Main Characters/GandalfHardcore Male Character/GandalfHardcore Male Clothing/Shirt.png" id="3_75vfm"]
 [ext_resource type="Resource" uid="uid://cbjwo7npbn1kj" path="res://resources/original_sword.tres" id="3_lgqa7"]
-[ext_resource type="Texture2D" uid="uid://dcubd370ctp52" path="res://assets/sprites/GandalfHardcore Characters/GandalfHardcore Main Characters/GandalfHardcore Male Character/GandalfHardcore Male Clothing/Pants.png" id="4_0owmy"]
-[ext_resource type="Texture2D" uid="uid://dwg1a33gbnvv2" path="res://assets/sprites/GandalfHardcore Characters/GandalfHardcore Main Characters/GandalfHardcore Male Character/GandalfHardcore Male Clothing/Shoes.png" id="5_qek5x"]
+[ext_resource type="Texture2D" uid="uid://dcubd370ctp52" path="res://assets/GandalfHardcore Assets/GandalfHardcore Characters/GandalfHardcore Main Characters/GandalfHardcore Male Character/GandalfHardcore Male Clothing/Pants.png" id="4_0owmy"]
+[ext_resource type="Texture2D" uid="uid://dwg1a33gbnvv2" path="res://assets/GandalfHardcore Assets/GandalfHardcore Characters/GandalfHardcore Main Characters/GandalfHardcore Male Character/GandalfHardcore Male Clothing/Shoes.png" id="5_qek5x"]
 [ext_resource type="SpriteFrames" uid="uid://c3tjy5dd3xq6j" path="res://sprite_frames/player/original_sword.tres" id="6_myrg7"]
 [ext_resource type="PackedScene" uid="uid://devg2m4xtrs7m" path="res://scenes/ui/ui_bar.tscn" id="7_0owmy"]
 [ext_resource type="Script" uid="uid://drhfp51k5wwyt" path="res://scripts/components/hitbox_component.gd" id="7_h17s1"]
@@ -962,7 +962,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_hj3ni")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"death",
 "speed": 5.0
 }, {
@@ -1441,7 +1441,286 @@ height = 46.0
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h17s1"]
 height = 46.0
 
+[sub_resource type="Animation" id="Animation_lgqa7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals/Body:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visuals/Shirt:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visuals/Pants:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Visuals/Shoes:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Visuals/Hand:frame")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Visuals/Body:animation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"attack"]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Visuals/Shirt:animation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"attack"]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Visuals/Pants:animation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"attack"]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Visuals/Shoes:animation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"attack"]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Visuals/Hand:animation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"attack"]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Visuals/SwordHitbox/CollisionShape2D:disabled")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_8ydkj"]
+resource_name = "attack"
+length = 0.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals/Body:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visuals/Shirt:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visuals/Pants:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Visuals/Shoes:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Visuals/Hand:frame")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Visuals/Body:animation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"attack"]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Visuals/Shirt:animation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"attack"]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Visuals/Pants:animation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"attack"]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Visuals/Shoes:animation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"attack"]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Visuals/Hand:animation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"attack"]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Visuals/SwordHitbox/CollisionShape2D:disabled")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3j4b4"]
+_data = {
+&"RESET": SubResource("Animation_lgqa7"),
+&"attack": SubResource("Animation_8ydkj")
+}
+
 [node name="Player" type="CharacterBody2D" unique_id=15959538]
+collision_layer = 64
 script = ExtResource("1_dovo2")
 stats = ExtResource("2_uf5tr")
 weapon = ExtResource("3_lgqa7")
@@ -1450,27 +1729,27 @@ weapon = ExtResource("3_lgqa7")
 
 [node name="Body" type="AnimatedSprite2D" parent="Visuals" unique_id=1850273214]
 sprite_frames = SubResource("SpriteFrames_cnsyf")
-animation = &"idle"
+animation = &"attack"
 autoplay = "idle"
 
 [node name="Shirt" type="AnimatedSprite2D" parent="Visuals" unique_id=1116430577]
 sprite_frames = SubResource("SpriteFrames_uygh0")
-animation = &"death"
+animation = &"attack"
 autoplay = "idle"
 
 [node name="Pants" type="AnimatedSprite2D" parent="Visuals" unique_id=540726961]
 sprite_frames = SubResource("SpriteFrames_4b1ex")
-animation = &"death"
+animation = &"attack"
 autoplay = "idle"
 
 [node name="Shoes" type="AnimatedSprite2D" parent="Visuals" unique_id=1489389492]
 sprite_frames = SubResource("SpriteFrames_kfile")
-animation = &"death"
+animation = &"attack"
 autoplay = "idle"
 
 [node name="Hand" type="AnimatedSprite2D" parent="Visuals" unique_id=1015736966]
 sprite_frames = ExtResource("6_myrg7")
-animation = &"idle"
+animation = &"attack"
 autoplay = "idle"
 
 [node name="SwordHitbox" type="Area2D" parent="Visuals" unique_id=1588640807]
@@ -1490,6 +1769,7 @@ position = Vector2(0, 9)
 shape = SubResource("CapsuleShape2D_x7p2l")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=944466539]
+zoom = Vector2(0.5, 0.5)
 process_callback = 0
 position_smoothing_enabled = true
 
@@ -1503,10 +1783,11 @@ metadata/_custom_type_script = "uid://noe6tc8h8m0o"
 script = ExtResource("12_lgqa7")
 metadata/_custom_type_script = "uid://cjy7tbp0u8a6c"
 
-[node name="HurtboxComponent" type="Area2D" parent="." unique_id=2079876171]
+[node name="HurtboxComponent" type="Area2D" parent="." unique_id=2079876171 node_paths=PackedStringArray("health_component")]
 collision_layer = 4
 collision_mask = 8
 script = ExtResource("9_h17s1")
+health_component = NodePath("../HealthComponent")
 invincibility_duration = 0.5
 metadata/_custom_type_script = "uid://w3t0rxs8axx8"
 
@@ -1561,3 +1842,6 @@ script = ExtResource("15_uf5tr")
 
 [node name="Attack" type="Node" parent="StateMachine" unique_id=820977591]
 script = ExtResource("16_lgqa7")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=678952852]
+libraries/ = SubResource("AnimationLibrary_3j4b4")

@@ -1,6 +1,6 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://c3tjy5dd3xq6j"]
 
-[ext_resource type="Texture2D" uid="uid://6iv87yxw11ht" path="res://assets/sprites/GandalfHardcore Characters/GandalfHardcore Main Characters/GandalfHardcore Male Character/GandalfHardcore Male Hand Items/Male Sword.png" id="1_3ybc0"]
+[ext_resource type="Texture2D" uid="uid://6iv87yxw11ht" path="res://assets/GandalfHardcore Assets/GandalfHardcore Characters/GandalfHardcore Main Characters/GandalfHardcore Male Character/GandalfHardcore Male Hand Items/Male Sword.png" id="1_3ybc0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pkjeu"]
 atlas = ExtResource("1_3ybc0")
