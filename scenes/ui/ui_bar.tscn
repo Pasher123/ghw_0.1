@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://devg2m4xtrs7m"]
+
+[ext_resource type="Texture2D" uid="uid://bul24qfu8usgv" path="res://assets/ui/GandalfHardcore UI/GandalfHardcore Hp bar/Hp bar.png" id="1_svl8d"]
+[ext_resource type="Texture2D" uid="uid://bllpfusjidflx" path="res://assets/ui/GandalfHardcore UI/GandalfHardcore Hp bar/red bar.png" id="2_8606s"]
+[ext_resource type="Texture2D" uid="uid://dfcd00xx6d5yj" path="res://assets/ui/GandalfHardcore UI/GandalfHardcore Hp bar/yellow bar.png" id="3_hwrar"]
+[ext_resource type="Texture2D" uid="uid://dg2jgrtr2vl3y" path="res://assets/ui/GandalfHardcore UI/GandalfHardcore Hp bar/Blue bar.png" id="4_arcug"]
+
+[node name="UI_bar" type="CanvasLayer" unique_id=57343570]
+
+[node name="Bar" type="TextureRect" parent="." unique_id=195754664]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_svl8d")
+
+[node name="HPBar" type="TextureProgressBar" parent="." unique_id=1582990656]
+z_index = -1
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 60.0
+offset_bottom = 58.0
+value = 100.0
+fill_mode = 3
+texture_progress = ExtResource("2_8606s")
+
+[node name="StaminaBar" type="TextureProgressBar" parent="." unique_id=590844202]
+z_index = -1
+offset_left = 65.0
+offset_top = 47.0
+offset_right = 105.0
+offset_bottom = 87.0
+value = 100.0
+texture_progress = ExtResource("3_hwrar")
+
+[node name="XPBar" type="TextureProgressBar" parent="." unique_id=432277769]
+z_index = -1
+offset_left = 63.0
+offset_top = 54.0
+offset_right = 112.0
+offset_bottom = 94.0
+value = 25.0
+texture_progress = ExtResource("4_arcug")
