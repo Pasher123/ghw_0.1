@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dcubd370ctp52" path="res://assets/sprites/GandalfHardcore Characters/GandalfHardcore Main Characters/GandalfHardcore Male Character/GandalfHardcore Male Clothing/Pants.png" id="4_0owmy"]
 [ext_resource type="Texture2D" uid="uid://dwg1a33gbnvv2" path="res://assets/sprites/GandalfHardcore Characters/GandalfHardcore Main Characters/GandalfHardcore Male Character/GandalfHardcore Male Clothing/Shoes.png" id="5_qek5x"]
 [ext_resource type="Texture2D" uid="uid://6iv87yxw11ht" path="res://assets/sprites/GandalfHardcore Characters/GandalfHardcore Main Characters/GandalfHardcore Male Character/GandalfHardcore Male Hand Items/Male Sword.png" id="6_5gtgg"]
+[ext_resource type="PackedScene" uid="uid://devg2m4xtrs7m" path="res://scenes/ui/ui_bar.tscn" id="7_0owmy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cnsyf"]
 atlas = ExtResource("1_8afob")
@@ -1397,6 +1398,9 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_75vfm"]
+size = Vector2(28, 65)
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_x7p2l"]
 height = 46.0
 
@@ -1427,8 +1431,17 @@ autoplay = "idle"
 
 [node name="Hand" type="AnimatedSprite2D" parent="Visuals" unique_id=1015736966]
 sprite_frames = SubResource("SpriteFrames_63x2c")
-animation = &"run"
+animation = &"attack"
 autoplay = "idle"
+frame = 5
+frame_progress = 1.0
+
+[node name="SwordHitbox" type="Area2D" parent="Visuals" unique_id=793800131]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Visuals/SwordHitbox" unique_id=1116110201]
+position = Vector2(-26, -1.5)
+shape = SubResource("RectangleShape2D_75vfm")
+disabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=656881356]
 position = Vector2(0, 9)
@@ -1438,3 +1451,5 @@ shape = SubResource("CapsuleShape2D_x7p2l")
 zoom = Vector2(1.5, 1.5)
 process_callback = 0
 position_smoothing_enabled = true
+
+[node name="UI_bar" parent="." unique_id=57343570 instance=ExtResource("7_0owmy")]
