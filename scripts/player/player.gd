@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 
-@onready var anim_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var anim_sprite: AnimatedSprite2D = $Body
 
 enum State {IDLE, WALK, JUMP, FALL }
 var state: State = State.IDLE
