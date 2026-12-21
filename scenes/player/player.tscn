@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://8jyd5avhrwfm"]
 
-[ext_resource type="Texture2D" uid="uid://j3nx6342diql" path="res://assets/GandalfHardcore Assets/GandalfHardcore Characters/GandalfHardcore Main Characters/GandalfHardcore Male Character/Male Character skin colors/Male Skin1.png" id="1_8afob"]
+[ext_resource type="Texture2D" uid="uid://j3nx6342diql" path="res://assets/sprites/GandalfHardcore Characters/GandalfHardcore Main Characters/GandalfHardcore Male Character/Male Character skin colors/Male Skin1.png" id="1_8afob"]
 [ext_resource type="Script" uid="uid://v1yby2rw6dhc" path="res://scripts/player/player.gd" id="1_dovo2"]
 [ext_resource type="Resource" uid="uid://5ykplwwpuwm8" path="res://resources/player_stats.tres" id="2_uf5tr"]
-[ext_resource type="Texture2D" uid="uid://cpcmp4womxkw1" path="res://assets/GandalfHardcore Assets/GandalfHardcore Characters/GandalfHardcore Main Characters/GandalfHardcore Male Character/GandalfHardcore Male Clothing/Shirt.png" id="3_75vfm"]
+[ext_resource type="Texture2D" uid="uid://cpcmp4womxkw1" path="res://assets/sprites/GandalfHardcore Characters/GandalfHardcore Main Characters/GandalfHardcore Male Character/GandalfHardcore Male Clothing/Shirt.png" id="3_75vfm"]
 [ext_resource type="Resource" uid="uid://cbjwo7npbn1kj" path="res://resources/original_sword.tres" id="3_lgqa7"]
-[ext_resource type="Texture2D" uid="uid://dcubd370ctp52" path="res://assets/GandalfHardcore Assets/GandalfHardcore Characters/GandalfHardcore Main Characters/GandalfHardcore Male Character/GandalfHardcore Male Clothing/Pants.png" id="4_0owmy"]
-[ext_resource type="Texture2D" uid="uid://dwg1a33gbnvv2" path="res://assets/GandalfHardcore Assets/GandalfHardcore Characters/GandalfHardcore Main Characters/GandalfHardcore Male Character/GandalfHardcore Male Clothing/Shoes.png" id="5_qek5x"]
+[ext_resource type="Texture2D" uid="uid://dcubd370ctp52" path="res://assets/sprites/GandalfHardcore Characters/GandalfHardcore Main Characters/GandalfHardcore Male Character/GandalfHardcore Male Clothing/Pants.png" id="4_0owmy"]
+[ext_resource type="Texture2D" uid="uid://dwg1a33gbnvv2" path="res://assets/sprites/GandalfHardcore Characters/GandalfHardcore Main Characters/GandalfHardcore Male Character/GandalfHardcore Male Clothing/Shoes.png" id="5_qek5x"]
 [ext_resource type="SpriteFrames" uid="uid://c3tjy5dd3xq6j" path="res://sprite_frames/player/original_sword.tres" id="6_myrg7"]
 [ext_resource type="PackedScene" uid="uid://devg2m4xtrs7m" path="res://scenes/ui/ui_bar.tscn" id="7_0owmy"]
 [ext_resource type="Script" uid="uid://drhfp51k5wwyt" path="res://scripts/components/hitbox_component.gd" id="7_h17s1"]
@@ -1719,7 +1719,7 @@ _data = {
 &"attack": SubResource("Animation_8ydkj")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=15959538]
+[node name="Player" type="CharacterBody2D" unique_id=15959538 groups=["player"]]
 collision_layer = 64
 script = ExtResource("1_dovo2")
 stats = ExtResource("2_uf5tr")
@@ -1769,7 +1769,7 @@ position = Vector2(0, 9)
 shape = SubResource("CapsuleShape2D_x7p2l")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=944466539]
-zoom = Vector2(0.5, 0.5)
+zoom = Vector2(1.5, 1.5)
 process_callback = 0
 position_smoothing_enabled = true
 

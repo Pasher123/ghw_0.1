@@ -32,11 +32,16 @@ var coyote_timer: float = 0.0
 var jump_buffer_timer: float = 0.0
 
 func _ready() -> void:
+	update_facing(1.0) # Разворачиваем персонажа вправо при старте
 	sword_shape.disabled = true
 	
 	# Инициализируем компоненты напрямую из ресурса stats
 	health_component.setup(stats)
 	stamina_component.setup(stats)
+	
+	GameManager.resources_changed.connect(_on_global_resources_changed)
+	_on_global_resources_changed()
+
 	
 	if weapon:
 		equip_weapon(weapon)
@@ -47,6 +52,19 @@ func _ready() -> void:
 	health_component.damaged.connect(_on_damaged)
 	health_component.died.connect(_on_died)
 	sword_hitbox.hit_landed.connect(_on_sword_hit_landed)
+	
+		# Восстанавливаем купленные навыки из глобального менеджера
+	has_air_dash = GameManager.learned_skills.get("air_dash", false)
+	if GameManager.learned_skills.get("wide_slash", false):
+		sword_shape.scale.x = 1.35
+		
+	# Если пришли через портал — переносим игрока в нужную точку спавна
+	if GameManager.target_spawn_name != "":
+		var spawn_node := get_tree().current_scene.find_child(GameManager.target_spawn_name, true, false) as Node2D
+		if spawn_node:
+			global_position = spawn_node.global_position
+		GameManager.target_spawn_name = ""
+
 
 func _physics_process(delta: float) -> void:
 	coyote_timer = 0.12 if is_on_floor() else coyote_timer - delta
@@ -138,3 +156,7 @@ func _on_died() -> void:
 		
 	await get_tree().create_timer(0.5).timeout
 	get_tree().quit()
+
+func _on_global_resources_changed() -> void:
+	if xp_bar:
+		xp_bar.value = GameManager.combat_xp

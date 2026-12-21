@@ -1,0 +1,32 @@
+[gd_scene format=4 uid="uid://danp8ox1rk83p"]
+
+[ext_resource type="TileSet" uid="uid://dii6knk2aqrji" path="res://sprite_frames/TileMapLayers/decore.tres" id="1_bb587"]
+[ext_resource type="TileSet" uid="uid://cnk36rsj80qin" path="res://sprite_frames/TileMapLayers/ground.tres" id="2_4ybhk"]
+[ext_resource type="PackedScene" uid="uid://8jyd5avhrwfm" path="res://scenes/player/player.tscn" id="3_r8rxg"]
+[ext_resource type="PackedScene" uid="uid://bsgkbpfj2h7dg" path="res://scenes/world/level_portal.tscn" id="4_4ybhk"]
+[ext_resource type="PackedScene" uid="uid://2xpuv6ne8xic" path="res://scenes/objects/trees/destructible_wood.tscn" id="5_r8rxg"]
+
+[node name="Camp" type="Node2D" unique_id=543710310]
+
+[node name="Decore" type="TileMapLayer" parent="." unique_id=1237532867]
+tile_map_data = PackedByteArray("AAAWAAUAAAADAAEAAAAWAAYAAAADAAIAAAAXAAUAAAAEAAEAAAAXAAYAAAAEAAIAAAAYAAUAAAAFAAEAAAAYAAYAAAAFAAIAAAASAAYAAAAGAAIAAAATAAYAAAAHAAIAAAAUAAYAAAABAAMAAAANAAYAAAABAAQAAAAKAAYAAAAAAAYAAAAHAAYAAAAAAAYAAAAGAAYAAAACAAQAAAADAAUABAAAAAAAAAADAAYABAAAAAEAAAAEAAUABAABAAAAAAAEAAYABAABAAEAAAAaAAUABAAAAAAAAAAaAAYABAAAAAEAAAAbAAUABAABAAAAAAAbAAYABAABAAEAAAA=")
+tile_set = ExtResource("1_bb587")
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=1731168248]
+tile_map_data = PackedByteArray("AAADAAcAAQABAAAAAAAEAAcAAQABAAAAAAAFAAcAAQABAAAAAAAGAAcAAQABAAAAAAAHAAcAAQABAAAAAAAIAAcAAQABAAAAAAAJAAcAAQABAAAAAAAKAAcAAQABAAAAAAALAAcAAQABAAAAAAAMAAcAAQABAAAAAAANAAcAAQABAAAAAAAOAAcAAQABAAAAAAAPAAcAAQABAAAAAAAQAAcAAQABAAAAAAARAAcAAQABAAAAAAASAAcAAQABAAAAAAATAAcAAQABAAAAAAAUAAcAAQABAAAAAAAVAAcAAQABAAAAAAAWAAcAAQABAAAAAAAXAAcAAQABAAAAAAAYAAcAAQABAAAAAAAZAAcAAQABAAAAAAAaAAcAAQABAAAAAAAbAAcAAQACAAAAAAACAAcAAQAAAAAAAAA=")
+tile_set = ExtResource("2_4ybhk")
+
+[node name="Player" parent="." unique_id=15959538 instance=ExtResource("3_r8rxg")]
+position = Vector2(376, 184)
+
+[node name="LevelPortal" parent="." unique_id=1073028121 instance=ExtResource("4_4ybhk")]
+position = Vector2(120, 168)
+target_scene_path = "uid://dvr06lelq8tgr"
+target_spawn_name = "SpawnFromCamp"
+prompt_text = "\"[E] Выйти на разведку\""
+
+[node name="DestructibleWood" parent="." unique_id=203440723 instance=ExtResource("5_r8rxg")]
+position = Vector2(448, 168)
+
+[node name="SpawnFromIsland" type="Marker2D" parent="." unique_id=660672381]
+position = Vector2(160, 224)

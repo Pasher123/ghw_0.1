@@ -17,6 +17,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 GameState="*uid://57svq2cdcm3n"
+GameManager="*uid://d22gak4wqjefy"
+StatsOverlay="*uid://bw4yncswb0wt"
 
 [display]
 
@@ -28,6 +30,7 @@ window/stretch/scale_mode="integer"
 [global_group]
 
 enemies=""
+player=""
 
 [gui]
 
