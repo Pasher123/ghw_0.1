@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://kur51y4n58jx"]
+
+[ext_resource type="Texture2D" uid="uid://dbprpeg3mdo66" path="res://assets/tiles/GandalfHardcore Asset Pack 32x32/GandalfHardcore FREE Platformer Assets/Decor.png" id="1_rut2h"]
+[ext_resource type="Script" uid="uid://uyf14n6hdv5p" path="res://scripts/resources/building_data.gd" id="2_x33e1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rdy3y"]
+atlas = ExtResource("1_rut2h")
+region = Rect2(0, 96, 32, 32)
+
+[resource]
+script = ExtResource("2_x33e1")
+built_texture = SubResource("AtlasTexture_rdy3y")
+metadata/_custom_type_script = "uid://uyf14n6hdv5p"

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b2tfpalylr3pl"]
+
+[ext_resource type="Script" uid="uid://c0hvpg717netp" path="res://scripts/world/building_spot.gd" id="1_e5mjy"]
+[ext_resource type="Texture2D" uid="uid://gsg704v8vva6" path="res://assets/tiles/GandalfHardcore Asset Pack 32x32/GandalfHardcore Pixel Art Village Houses tiles/custom home.png" id="2_ljrg2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mjbg5"]
+atlas = ExtResource("2_ljrg2")
+region = Rect2(384, 296, 32, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b4mvw"]
+
+[node name="BuildingSpot" type="Area2D" unique_id=1170353004]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_e5mjy")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=803783165]
+texture = SubResource("AtlasTexture_mjbg5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=583994118]
+shape = SubResource("RectangleShape2D_b4mvw")
+
+[node name="PromptLabel" type="Label" parent="." unique_id=942657549]
+visible = false
+offset_right = 40.0
+offset_bottom = 23.0

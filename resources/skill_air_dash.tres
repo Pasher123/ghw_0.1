@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://d05dijn74ut3e"]
+
+[ext_resource type="Script" uid="uid://b0w8tpgb00huw" path="res://scripts/resources/skill_data.gd" id="1_l51q8"]
+
+[resource]
+script = ExtResource("1_l51q8")
+skill_name = "Лёгкая поступь (Рывок в воздухе)"
+wood_cost = 2
+metadata/_custom_type_script = "uid://b0w8tpgb00huw"

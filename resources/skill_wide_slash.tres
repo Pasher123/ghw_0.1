@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://bxgk11v6wxfdq"]
+
+[ext_resource type="Script" uid="uid://b0w8tpgb00huw" path="res://scripts/resources/skill_data.gd" id="1_asft3"]
+
+[resource]
+script = ExtResource("1_asft3")
+skill_id = "wide_slash"
+skill_name = "\"Широкий замах (+35% радиуса)"
+combat_xp_cost = 45
+wood_cost = 5
+required_building_id = "bonefire"
+metadata/_custom_type_script = "uid://b0w8tpgb00huw"
