@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bw4yncswb0wt"]
+
+[ext_resource type="Script" uid="uid://bf5cw38s1yeka" path="res://scripts/ui/stats_overlay.gd" id="1_pi67m"]
+
+[node name="StatsOverlay" type="CanvasLayer" unique_id=2118162926]
+layer = 2
+script = ExtResource("1_pi67m")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1805795443]
+custom_minimum_size = Vector2(250, 150)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -96.0
+offset_right = 125.0
+offset_bottom = 96.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=942933802]
+layout_mode = 2
+offset_transform_position = Vector2(0, 15)
+
+[node name="StatsLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=627726004]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11

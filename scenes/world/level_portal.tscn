@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bsgkbpfj2h7dg"]
+
+[ext_resource type="Script" uid="uid://d1u05vynkum36" path="res://scripts/world/level_portal.gd" id="1_0hgf8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t4bvy"]
+size = Vector2(34, 66)
+
+[node name="LevelPortal" type="Area2D" unique_id=1073028121]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_0hgf8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1531613422]
+position = Vector2(7, 23)
+shape = SubResource("RectangleShape2D_t4bvy")
+
+[node name="PromptLabel" type="Label" parent="." unique_id=154490314]
+visible = false
+offset_left = -16.0
+offset_top = -40.0
+offset_right = 55.0
+offset_bottom = -17.0
+theme_override_font_sizes/font_size = 12
+text = "[E] Перейти"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

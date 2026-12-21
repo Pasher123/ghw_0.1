@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cnjo7q3f6jfot"]
+
+[ext_resource type="Texture2D" uid="uid://c3hsdulkruswb" path="res://assets/ui/GandalfHardcore UI/16x16 Pixel Art Icons/16x16 Pixel Art Items Icons/item1.png" id="1_mgyff"]
+[ext_resource type="Script" uid="uid://mbhr5305vc7" path="res://scripts/items/loot/wood_pickup.gd" id="1_ogakw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3ybc0"]
+
+[node name="WoodPickup" type="Area2D" unique_id=166441598]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_ogakw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=250875455]
+texture = ExtResource("1_mgyff")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1726014518]
+shape = SubResource("CircleShape2D_3ybc0")

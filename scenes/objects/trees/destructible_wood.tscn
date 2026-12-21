@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://2xpuv6ne8xic"]
+
+[ext_resource type="Texture2D" uid="uid://ccfd71idhbwwk" path="res://assets/tiles/GandalfHardcore Asset Pack 32x32/GandalfHardcore FREE Platformer Assets/Birch1.png" id="1_d3rme"]
+[ext_resource type="Script" uid="uid://c2tr7k2718qtg" path="res://scripts/objects/trees/destructible_wood.gd" id="1_efe57"]
+[ext_resource type="Script" uid="uid://noe6tc8h8m0o" path="res://scripts/components/health_component.gd" id="2_efe57"]
+[ext_resource type="PackedScene" uid="uid://cnjo7q3f6jfot" path="res://scenes/items/loot/wood_pickup.tscn" id="2_l5ahf"]
+[ext_resource type="Script" uid="uid://w3t0rxs8axx8" path="res://scripts/components/hurtbox_component.gd" id="3_l5ahf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hhlnq"]
+size = Vector2(24, 104)
+
+[node name="DestructibleWood" type="Node2D" unique_id=203440723]
+script = ExtResource("1_efe57")
+loot_scene = ExtResource("2_l5ahf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=973287729]
+texture = ExtResource("1_d3rme")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=670752540]
+script = ExtResource("2_efe57")
+max_hp = 30.0
+metadata/_custom_type_script = "uid://noe6tc8h8m0o"
+
+[node name="HurtboxComponent" type="Area2D" parent="." unique_id=231798734 node_paths=PackedStringArray("health_component")]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("3_l5ahf")
+health_component = NodePath("../HealthComponent")
+invincibility_duration = 0.25
+metadata/_custom_type_script = "uid://w3t0rxs8axx8"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=726742006]
+position = Vector2(4, 4)
+shape = SubResource("RectangleShape2D_hhlnq")

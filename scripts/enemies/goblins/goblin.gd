@@ -102,8 +102,7 @@ func _on_died() -> void:
 	# 3. Запускаем смерть (замок в play_animation не даст её перебить)
 	play_animation("death", true)
 	
-	if target and "current_xp" in target:
-		target.current_xp += xp_reward
+	GameManager.add_combat_xp(int(xp_reward))
 		
 	# 4. Находим первый AnimatedSprite2D внутри Visuals (независимо от его имени)
 	var sprite: AnimatedSprite2D = null

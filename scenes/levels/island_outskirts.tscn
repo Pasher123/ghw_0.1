@@ -1,0 +1,31 @@
+[gd_scene format=4 uid="uid://dvr06lelq8tgr"]
+
+[ext_resource type="TileSet" uid="uid://cnk36rsj80qin" path="res://sprite_frames/TileMapLayers/ground.tres" id="1_fisst"]
+[ext_resource type="PackedScene" uid="uid://bsgkbpfj2h7dg" path="res://scenes/world/level_portal.tscn" id="2_gcrhi"]
+[ext_resource type="PackedScene" uid="uid://2xpuv6ne8xic" path="res://scenes/objects/trees/destructible_wood.tscn" id="3_fucua"]
+[ext_resource type="PackedScene" uid="uid://dkyl0ihmxoctq" path="res://scenes/enemies/goblins/goblin.tscn" id="4_pliji"]
+[ext_resource type="PackedScene" uid="uid://8jyd5avhrwfm" path="res://scenes/player/player.tscn" id="5_i3ak5"]
+
+[node name="IslandOutskirts" type="Node2D" unique_id=1171358896]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1635833848]
+tile_map_data = PackedByteArray("AAACAAUAAQABAAAAAAADAAUAAQABAAAAAAAEAAUAAQABAAAAAAAFAAUAAQABAAAAAAAGAAUAAQABAAAAAAAHAAUAAQABAAAAAAAIAAUAAQABAAAAAAAJAAUAAQABAAAAAAAKAAUAAQABAAAAAAALAAUAAQABAAAAAAAMAAUAAQABAAAAAAANAAUAAQABAAAAAAAOAAUAAQABAAAAAAAPAAUAAQABAAAAAAAQAAUAAQABAAAAAAARAAUAAQABAAAAAAASAAUAAQABAAAAAAATAAUAAQABAAAAAAAUAAUAAQABAAAAAAAVAAUAAQABAAAAAAAWAAUAAQABAAAAAAAXAAUAAQABAAAAAAAYAAUAAQABAAAAAAAZAAUAAQABAAAAAAAaAAUAAQABAAAAAAAbAAUAAQABAAAAAAAcAAUAAQABAAAAAAACAAMAAAAAAAAAAAACAAQAAAAAAAEAAAADAAMAAAABAAAAAAADAAQAAAABAAEAAAA=")
+tile_set = ExtResource("1_fisst")
+
+[node name="LevelPortal" parent="." unique_id=1073028121 instance=ExtResource("2_gcrhi")]
+position = Vector2(96, 104)
+target_scene_path = "uid://danp8ox1rk83p"
+target_spawn_name = "SpawnFromIsland"
+prompt_text = "[E] Вернуться в лагерь"
+
+[node name="DestructibleWood" parent="." unique_id=203440723 instance=ExtResource("3_fucua")]
+position = Vector2(552, 104)
+
+[node name="Goblin" parent="." unique_id=656859420 instance=ExtResource("4_pliji")]
+position = Vector2(608, 127)
+
+[node name="Player" parent="." unique_id=15959538 instance=ExtResource("5_i3ak5")]
+position = Vector2(184, 128)
+
+[node name="SpawnFromCamp" type="Marker2D" parent="." unique_id=2007104497]
+position = Vector2(136, 159)
