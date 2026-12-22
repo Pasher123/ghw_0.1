@@ -6,6 +6,8 @@ extends CharacterBody2D
 @onready var sword_shape: CollisionShape2D = $Visuals/SwordHitbox/CollisionShape2D
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var stamina_component: StaminaComponent = $StaminaComponent
+@onready var interaction_zone: Area2D = $InteractionZone
+
 
 # UI (если UI_bar внутри CanvasLayer, добавь CanvasLayer/ в путь)
 @onready var hp_bar: TextureProgressBar = $UI_bar/HPBar
@@ -45,6 +47,7 @@ func _ready() -> void:
 	
 	if weapon:
 		equip_weapon(weapon)
+	apply_upgrades()
 		
 	health_component.health_changed.connect(func(cur, maximum): _update_bar(hp_bar, cur, maximum))
 	stamina_component.stamina_changed.connect(func(cur, maximum): _update_bar(stamina_bar, cur, maximum))
@@ -64,7 +67,25 @@ func _ready() -> void:
 		if spawn_node:
 			global_position = spawn_node.global_position
 		GameManager.target_spawn_name = ""
+	
+	DialogueManager.dialogue_started.connect(_on_dialogue_started)
+	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
 
+
+func apply_upgrades() -> void:
+	# 1. Базовые значения от оружия
+	var total_damage: float = weapon.damage if weapon else 15.0
+	
+	# 2. Бонус от построенного Точильного камня (+5 урона)
+	if GameManager.built_buildings.get("grindstone", false):
+		total_damage += 5.0
+		
+	sword_hitbox.damage = total_damage
+	
+	# 3. Навыки от учителей
+	has_air_dash = GameManager.learned_skills.get("air_dash", false)
+	if GameManager.learned_skills.get("wide_slash", false):
+		sword_shape.scale.x = 1.35
 
 func _physics_process(delta: float) -> void:
 	coyote_timer = 0.12 if is_on_floor() else coyote_timer - delta
@@ -160,3 +181,21 @@ func _on_died() -> void:
 func _on_global_resources_changed() -> void:
 	if xp_bar:
 		xp_bar.value = GameManager.combat_xp
+
+func _on_dialogue_started(_resource: DialogueResource) -> void:
+	$StateMachine.process_mode = Node.PROCESS_MODE_DISABLED
+	velocity.x = 0.0
+	play_animation("idle")
+
+func _on_dialogue_ended(_resource: DialogueResource) -> void:
+	$StateMachine.process_mode = Node.PROCESS_MODE_INHERIT
+	apply_upgrades() # Сразу применяем навыки, которые игрок выучил в разговоре
+
+func _unhandled_input(event: InputEvent) -> void:
+	# Если нажали E и мы не в бою/диалоге (StateMachine активна)
+	if event.is_action_pressed("interact") and $StateMachine.process_mode != Node.PROCESS_MODE_DISABLED:
+		for area in interaction_zone.get_overlapping_areas():
+			if area is DialogueActionable2D:
+				area.action()
+				get_viewport().set_input_as_handled()
+				break

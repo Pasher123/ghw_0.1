@@ -1,0 +1,22 @@
+~ start
+Ветеран: Слышал, ты уже размял кости на окраине острова. Чего хочешь?
+- Обучиться рывку в воздухе (30 боевого опыта, 2 дер.) [if not GameManager.learned_skills.get("air_dash", false) and GameManager.combat_xp >= 30 and GameManager.wood >= 2 /]
+	Ветеран: Неплохо. Смотри, как нужно отталкиваться от воздуха в прыжке...
+	do GameManager.combat_xp -= 30
+	do GameManager.spend_wood(2)
+	do GameManager.learned_skills["air_dash"] = true
+	do GameManager.resources_changed.emit()
+	=> END
+- [Убеждение] Попросить научить даром ради общего дела (Нужно: 20 соц. опыта) [if not GameManager.learned_skills.get("air_dash", false) and GameManager.social_xp >= 20 /]
+	Ветеран: Язык у тебя подвешен лучше меча. Ладно, ради лагеря покажу бесплатно!
+	do GameManager.learned_skills["air_dash"] = true
+	do GameManager.resources_changed.emit()
+	=> END
+- Обучиться широкому замаху (45 боевого опыта, 5 дер.) [if GameManager.learned_skills.get("air_dash", false) and not GameManager.learned_skills.get("wide_slash", false) and GameManager.combat_xp >= 45 and GameManager.wood >= 5 /]
+	Ветеран: Держи клинок шире и вкладывай корпус в удар. Вот так!
+	do GameManager.combat_xp -= 45
+	do GameManager.spend_wood(5)
+	do GameManager.learned_skills["wide_slash"] = true
+	do GameManager.resources_changed.emit()
+	=> END
+- Пока ничего, я пойду. => END

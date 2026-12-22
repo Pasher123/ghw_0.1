@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://bqcat3elb1u04"]
+
+[ext_resource type="Texture2D" uid="uid://buikn8wmswobg" path="res://assets/sprites/GandalfHardcore Characters/GandalfHardcore NPC characters/Male Pixel Art NPC characters/Male Pixel Art characters/Male Pixel Art characters.png" id="1_fvol6"]
+[ext_resource type="Script" uid="uid://bkdf7reu3fcfp" path="res://scripts/npc/trainers/skill_trainer.gd" id="1_vdrcm"]
+[ext_resource type="Resource" uid="uid://b0xswfuclw3hb" path="res://resources/dialogue/test.dialogue" id="2_qyt70"]
+[ext_resource type="Script" uid="uid://cqcur1rm7433g" path="res://addons/dialogue_manager/nodes/actionable/dialogue_actionable_2d.gd" id="4_ejv1l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vdrcm"]
+atlas = ExtResource("1_fvol6")
+region = Rect2(640, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qyt70"]
+atlas = ExtResource("1_fvol6")
+region = Rect2(640, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ejv1l"]
+atlas = ExtResource("1_fvol6")
+region = Rect2(640, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kakli"]
+atlas = ExtResource("1_fvol6")
+region = Rect2(640, 256, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cbxou"]
+atlas = ExtResource("1_fvol6")
+region = Rect2(640, 320, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pi1rp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vdrcm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qyt70")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ejv1l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kakli")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cbxou")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ht11"]
+size = Vector2(34, 42)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ejv1l"]
+size = Vector2(96, 20)
+
+[node name="SkillTrainer" type="Area2D" unique_id=817552337]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_vdrcm")
+dialogue_resource = ExtResource("2_qyt70")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1903092105]
+sprite_frames = SubResource("SpriteFrames_pi1rp")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.123890035
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1667204393]
+position = Vector2(7, 11)
+shape = SubResource("RectangleShape2D_1ht11")
+
+[node name="PromptLabel" type="Label" parent="." unique_id=1184099859]
+visible = false
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="DialogueActionable2D" type="Area2D" parent="." unique_id=974577647]
+collision_layer = 128
+collision_mask = 0
+script = ExtResource("4_ejv1l")
+dialogue_resource = ExtResource("2_qyt70")
+dialogue_cue = "start"
+metadata/_custom_type_script = "uid://cqcur1rm7433g"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueActionable2D" unique_id=2070353347]
+shape = SubResource("RectangleShape2D_ejv1l")

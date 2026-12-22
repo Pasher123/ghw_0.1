@@ -24,6 +24,9 @@ position = Vector2(552, 104)
 [node name="Goblin" parent="." unique_id=656859420 instance=ExtResource("4_pliji")]
 position = Vector2(608, 127)
 
+[node name="Goblin2" parent="." unique_id=1914563182 instance=ExtResource("4_pliji")]
+position = Vector2(440, 128)
+
 [node name="Player" parent="." unique_id=15959538 instance=ExtResource("5_i3ak5")]
 position = Vector2(184, 128)
 
