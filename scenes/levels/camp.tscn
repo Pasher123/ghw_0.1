@@ -5,6 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://8jyd5avhrwfm" path="res://scenes/player/player.tscn" id="3_r8rxg"]
 [ext_resource type="PackedScene" uid="uid://bsgkbpfj2h7dg" path="res://scenes/world/level_portal.tscn" id="4_4ybhk"]
 [ext_resource type="PackedScene" uid="uid://2xpuv6ne8xic" path="res://scenes/objects/trees/destructible_wood.tscn" id="5_r8rxg"]
+[ext_resource type="PackedScene" uid="uid://b2tfpalylr3pl" path="res://scenes/world/building_spot.tscn" id="6_rdy3y"]
+[ext_resource type="Resource" uid="uid://kur51y4n58jx" path="res://resources/bonefire_building.tres" id="7_0rtpp"]
+[ext_resource type="PackedScene" uid="uid://bqcat3elb1u04" path="res://scenes/npc/trainers/skill_trainer.tscn" id="8_kr7e1"]
 
 [node name="Camp" type="Node2D" unique_id=543710310]
 
@@ -28,5 +31,24 @@ prompt_text = "\"[E] Выйти на разведку\""
 [node name="DestructibleWood" parent="." unique_id=203440723 instance=ExtResource("5_r8rxg")]
 position = Vector2(448, 168)
 
+[node name="DestructibleWood2" parent="." unique_id=1236455128 instance=ExtResource("5_r8rxg")]
+position = Vector2(400, 168)
+
+[node name="DestructibleWood3" parent="." unique_id=1480593789 instance=ExtResource("5_r8rxg")]
+position = Vector2(304, 168)
+
+[node name="DestructibleWood4" parent="." unique_id=6142994 instance=ExtResource("5_r8rxg")]
+position = Vector2(240, 168)
+
+[node name="DestructibleWood5" parent="." unique_id=1064696136 instance=ExtResource("5_r8rxg")]
+position = Vector2(200, 168)
+
 [node name="SpawnFromIsland" type="Marker2D" parent="." unique_id=660672381]
 position = Vector2(160, 224)
+
+[node name="BuildingSpot" parent="." unique_id=1170353004 instance=ExtResource("6_rdy3y")]
+position = Vector2(544, 208)
+data = ExtResource("7_0rtpp")
+
+[node name="SkillTrainer" parent="." unique_id=817552337 instance=ExtResource("8_kr7e1")]
+position = Vector2(632, 191)

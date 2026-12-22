@@ -9,5 +9,6 @@ region = Rect2(0, 96, 32, 32)
 
 [resource]
 script = ExtResource("2_x33e1")
+bonus_damage = 0.0
 built_texture = SubResource("AtlasTexture_rdy3y")
 metadata/_custom_type_script = "uid://uyf14n6hdv5p"

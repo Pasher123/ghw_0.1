@@ -1719,6 +1719,9 @@ _data = {
 &"attack": SubResource("Animation_8ydkj")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lgqa7"]
+size = Vector2(69, 20)
+
 [node name="Player" type="CharacterBody2D" unique_id=15959538 groups=["player"]]
 collision_layer = 64
 script = ExtResource("1_dovo2")
@@ -1845,3 +1848,11 @@ script = ExtResource("16_lgqa7")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=678952852]
 libraries/ = SubResource("AnimationLibrary_3j4b4")
+
+[node name="InteractionZone" type="Area2D" parent="." unique_id=366144028]
+collision_layer = 0
+collision_mask = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionZone" unique_id=2046221725]
+position = Vector2(-6.5, 0)
+shape = SubResource("RectangleShape2D_lgqa7")
